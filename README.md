@@ -28,6 +28,9 @@ src
 │   └── script.js         # Mobile menu, dark mode, footer year
 └── assets
     ├── gubicza-mark-cv.pdf
+    ├── logo.svg            # Site logo / favicon
+    ├── menuflix-logo.svg   # Menuflix app logo
+    ├── profile.png         # Profile photo
     ├── favicon
     └── project
         └── menuflix.png
@@ -50,8 +53,9 @@ src
 | Projects | `.project` section in `src/index.html`; card image in `src/css/style.css` |
 | Project detail copy | `src/menuflix.html` |
 | Accent color | `--primary-color` and `--secondary-color` in `src/css/style.css` |
-| Profile photo | Replace the `.avatar` div with `<img class="avatar" src="assets/your-photo.jpg" alt="Gubicza Márk">` |
-| Logo | `.logo-text` in `src/index.html` (currently the initials **MG.**) |
+| Profile photo | Replace `src/assets/profile.png` (avatar is cropped to a circle) |
+| Logo | Replace `src/assets/logo.svg` (used in the navbar and as the SVG favicon) |
+| Menuflix logo | Replace `src/assets/menuflix-logo.svg` |
 | Social links | Footer in `src/index.html` |
 | Title, description, sharing image | `<head>` in `src/index.html` |
 | Favicon | `src/assets/favicon/` |

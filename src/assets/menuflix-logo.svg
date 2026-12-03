@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Menuflix</title>
+  <rect width="64" height="64" rx="14" fill="#111114" />
+  <rect x="9.5" y="15.5" width="45" height="33" rx="5" fill="none" stroke="#ffc93c" stroke-width="3" />
+  <g fill="#111114">
+    <rect x="15" y="15" width="5" height="3" />
+    <rect x="29.5" y="15" width="5" height="3" />
+    <rect x="44" y="15" width="5" height="3" />
+    <rect x="15" y="46" width="5" height="3" />
+    <rect x="29.5" y="46" width="5" height="3" />
+    <rect x="44" y="46" width="5" height="3" />
+  </g>
+  <g stroke="#ffc93c" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M22 25v4m4-4v4m4-4v4m-6 0v10" />
+    <path d="M39 25c2.6 2.2 4 5 4 8l-4 6V25z" fill="#ffc93c" stroke="none" />
+  </g>
+</svg>
