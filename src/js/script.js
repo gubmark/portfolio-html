@@ -1,67 +1,57 @@
+// Mobile navigation
 const hamburger = document.querySelector(".hamburger");
 const navMenu = document.querySelector(".nav-menu");
 
-hamburger.addEventListener("click", mobileMenu);
-
-function mobileMenu() {
-  hamburger.classList.toggle("active");
-  navMenu.classList.toggle("active");
+function toggleMenu(open) {
+  const isOpen = open ?? !navMenu.classList.contains("active");
+  navMenu.classList.toggle("active", isOpen);
+  hamburger.classList.toggle("active", isOpen);
+  hamburger.setAttribute("aria-expanded", String(isOpen));
 }
 
-// Close navbar when link is clicked
-const navLink = document.querySelectorAll(".nav-link");
+if (hamburger && navMenu) {
+  hamburger.addEventListener("click", () => toggleMenu());
 
-navLink.forEach((n) => n.addEventListener("click", closeMenu));
+  hamburger.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggleMenu();
+    }
+  });
 
-function closeMenu() {
-  hamburger.classList.remove("active");
-  navMenu.classList.remove("active");
+  // Close the menu when a link is clicked
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    link.addEventListener("click", () => toggleMenu(false));
+  });
+
+  // Close the menu with Escape
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") toggleMenu(false);
+  });
 }
 
-// Event Listeners: Handling toggle event
-const toggleSwitch = document.querySelector(
-  '.theme-switch input[type="checkbox"]'
-);
+// Theme switcher
+const root = document.documentElement;
+const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
 
-function switchTheme(e) {
-  if (e.target.checked) {
-    document.documentElement.setAttribute("data-theme", "dark");
-  } else {
-    document.documentElement.setAttribute("data-theme", "light");
-  }
+if (toggleSwitch) {
+  const storedTheme = localStorage.getItem("theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const initialTheme = storedTheme || (prefersDark ? "dark" : "light");
+
+  root.setAttribute("data-theme", initialTheme);
+  toggleSwitch.checked = initialTheme === "dark";
+
+  toggleSwitch.addEventListener("change", (event) => {
+    const theme = event.target.checked ? "dark" : "light";
+    root.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  });
 }
 
-toggleSwitch.addEventListener("change", switchTheme, false);
+// Footer year
+const year = document.querySelector("#datee");
 
-//  Store color theme for future visits
-
-function switchTheme(e) {
-  if (e.target.checked) {
-    document.documentElement.setAttribute("data-theme", "dark");
-    localStorage.setItem("theme", "dark"); //add this
-  } else {
-    document.documentElement.setAttribute("data-theme", "light");
-    localStorage.setItem("theme", "light"); //add this
-  }
+if (year) {
+  year.textContent = new Date().getFullYear();
 }
-
-// Save user preference on load
-
-const currentTheme = localStorage.getItem("theme")
-  ? localStorage.getItem("theme")
-  : null;
-
-if (currentTheme) {
-  document.documentElement.setAttribute("data-theme", currentTheme);
-
-  if (currentTheme === "dark") {
-    toggleSwitch.checked = true;
-  }
-}
-
-//Adding date
-
-let myDate = document.querySelector("#datee");
-
-const yes = new Date().getFullYear();
-myDate.innerHTML = yes;
